@@ -1,0 +1,30 @@
+[Unit]
+Description=SeedVR2 video upscale worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# Edit these for your install.
+WorkingDirectory=%h/seedvr2-worker
+EnvironmentFile=%h/seedvr2-worker/.env
+
+# Use the python interpreter from whatever env has PyTorch + SeedVR2 deps.
+# If your interpreter is in a conda env, point at its absolute path.
+ExecStart=/usr/bin/python3 -u %h/seedvr2-worker/seedvr2-worker.py
+
+# Resilience: long-running GPU process, restart on any non-zero exit.
+# StartLimitInterval/Burst lets retry-until-success registration survive
+# transient manager outages without tripping systemd's start-rate limiter.
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=0
+
+# Standard output goes to journald so `journalctl --user -u seedvr2-worker -f`
+# works out of the box.
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+build/
+dist/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Logs
+*.log
+logs/
+
+# Model weights and outputs (large binaries, never commit)
+models/
+outputs/
+*.safetensors
+*.gguf
+*.bin
+*.ckpt
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
